@@ -53,10 +53,12 @@ foreach ($GPU in $GPUs) {
     $Relatorio += "Nome: $($GPU.Name)"
     $Relatorio += "Driver: $($GPU.DriverVersion)"
 
-    if ($GPU.AdapterRAM) {
-        $VRAM = [math]::Round($GPU.AdapterRAM / 1GB, 2)
-        $Relatorio += "Memoria reportada: $VRAM GB"
-    }
+if ($GPU.AdapterRAM) {
+    $VRAM = [math]::Round($GPU.AdapterRAM / 1GB, 2)
+    
+    $Relatorio += "Memoria reportada pelo Windows (WMI): $VRAM GB"
+    $Relatorio += "Observacao: Esse campo pode apresentar valores limitados."
+}
 
     $Relatorio += "--------------------------------"
 }
